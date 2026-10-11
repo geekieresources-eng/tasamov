@@ -17,7 +17,7 @@ function Dashboard() {
     queryFn: async () => {
       const res = await Promise.all(WIDGETS.map(async ([t]) => {
         let q = supabase.from(t).select("*", { count: "exact", head: true });
-        if (t === "blog_posts") q = q.eq("published", true);
+        if (t === "blog_posts") q = (q as any).eq("published", true);
         const { count } = await q;
         return count ?? 0;
       }));

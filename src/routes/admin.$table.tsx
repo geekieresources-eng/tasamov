@@ -19,7 +19,7 @@ export const Route = createFileRoute("/admin/$table")({
 });
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyRow = Record<string, any>;
+type AnyRow = any;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
 
@@ -57,7 +57,7 @@ function TableAdmin() {
   async function remove(id: string) {
     if (!confirm("Delete this item permanently?")) return;
     const { error } = await db.from(def.table).delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Deleted");
     qc.invalidateQueries({ queryKey: key });
   }
@@ -116,7 +116,7 @@ function TableAdmin() {
 function Editor({ def, row, onDone }: { def: TableDef; row: AnyRow; onDone: () => void }) {
   const [vals, setVals] = useState<AnyRow>(() => ({ published: false, ...row }));
   const [busy, setBusy] = useState(false);
-  const set = (k: string, v: unknown) => setVals((p) => ({ ...p, [k]: v }));
+  const set = (k: string, v: unknown) => setVals((p: AnyRow) => ({ ...p, [k]: v }));
 
   async function save(e: FormEvent) {
     e.preventDefault();
@@ -127,7 +127,7 @@ function Editor({ def, row, onDone }: { def: TableDef; row: AnyRow; onDone: () =
       else if (f.type === "bool") v = !!v;
       else if (typeof v === "string") v = v.trim() === "" ? null : v.trim();
       if (f.type === "slug" && !v) v = slugify(String(vals[def.titleField] ?? ""));
-      if (f.required && (v == null || v === "")) return toast.error(`${f.label} is required`);
+      if (f.required && (v == null || v === "")) { toast.error(`${f.label} is required`); return; }
       payload[f.name] = v ?? null;
     }
     if (def.table === "photos" && payload.published && (!payload.photo_consent || (payload.guardian_consent_required && !payload.guardian_consent_obtained))) {
@@ -137,7 +137,7 @@ function Editor({ def, row, onDone }: { def: TableDef; row: AnyRow; onDone: () =
     const q = row.id ? db.from(def.table).update(payload).eq("id", row.id) : db.from(def.table).insert(payload);
     const { error } = await q;
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Saved");
     onDone();
   }

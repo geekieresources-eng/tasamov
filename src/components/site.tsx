@@ -48,12 +48,12 @@ export function Header() {
       </a>
       <div className="container-page flex h-20 items-center justify-between gap-6">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
           {NAV.slice(1).map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="text-[0.92rem] font-medium text-foreground/80 hover:text-primary"
+              className="whitespace-nowrap text-[0.88rem] font-medium text-foreground/80 hover:text-primary"
               activeProps={{ className: "text-primary underline decoration-gold decoration-2 underline-offset-8" }}
             >
               {n.label}
