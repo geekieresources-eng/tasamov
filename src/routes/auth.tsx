@@ -27,7 +27,7 @@ function AuthPage() {
       : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/admin` } });
     setBusy(false);
     if (error) { toast.error(error.message); return; }
-    if (mode === "up") return toast.success("Check your email to confirm your account.");
+    if (mode === "up") { toast.success("Check your email to confirm your account."); return; }
     navigate({ to: "/admin" });
   }
   async function google() {
