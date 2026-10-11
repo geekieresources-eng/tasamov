@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonateRouteImport } from './routes/donate'
@@ -20,6 +21,9 @@ import { Route as MediaRouteImport } from './routes/media'
 import { Route as MissionRouteImport } from './routes/mission'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminTableRouteImport } from './routes/admin.$table'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
@@ -36,6 +40,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -83,6 +92,21 @@ const WhatWeDoRoute = WhatWeDoRouteImport.update({
   path: '/what-we-do',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTableRoute = AdminTableRouteImport.update({
+  id: '/$table',
+  path: '/$table',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
 const EventsIndexRoute = EventsIndexRouteImport.update({
   id: '/events/',
   path: '/events/',
@@ -122,6 +146,7 @@ const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
@@ -131,9 +156,12 @@ export interface FileRoutesByFullPath {
   '/mission': typeof MissionRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/$table': typeof AdminTableRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/events/$slug': typeof EventsSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/events/': typeof EventsIndexRoute
   '/news/': typeof NewsIndexRoute
   '/stories/': typeof StoriesIndexRoute
@@ -151,9 +179,12 @@ export interface FileRoutesByTo {
   '/mission': typeof MissionRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/$table': typeof AdminTableRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/events/$slug': typeof EventsSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin': typeof AdminIndexRoute
   '/events': typeof EventsIndexRoute
   '/news': typeof NewsIndexRoute
   '/stories': typeof StoriesIndexRoute
@@ -163,6 +194,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
@@ -172,9 +204,12 @@ export interface FileRoutesById {
   '/mission': typeof MissionRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/admin/$table': typeof AdminTableRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/events/$slug': typeof EventsSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/events/': typeof EventsIndexRoute
   '/news/': typeof NewsIndexRoute
   '/stories/': typeof StoriesIndexRoute
@@ -185,6 +220,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/auth'
     | '/contact'
     | '/donate'
@@ -194,9 +230,12 @@ export interface FileRouteTypes {
     | '/mission'
     | '/sitemap.xml'
     | '/what-we-do'
+    | '/admin/$table'
+    | '/admin/settings'
     | '/events/$slug'
     | '/news/$slug'
     | '/stories/$slug'
+    | '/admin/'
     | '/events/'
     | '/news/'
     | '/stories/'
@@ -214,9 +253,12 @@ export interface FileRouteTypes {
     | '/mission'
     | '/sitemap.xml'
     | '/what-we-do'
+    | '/admin/$table'
+    | '/admin/settings'
     | '/events/$slug'
     | '/news/$slug'
     | '/stories/$slug'
+    | '/admin'
     | '/events'
     | '/news'
     | '/stories'
@@ -225,6 +267,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/auth'
     | '/contact'
     | '/donate'
@@ -234,9 +277,12 @@ export interface FileRouteTypes {
     | '/mission'
     | '/sitemap.xml'
     | '/what-we-do'
+    | '/admin/$table'
+    | '/admin/settings'
     | '/events/$slug'
     | '/news/$slug'
     | '/stories/$slug'
+    | '/admin/'
     | '/events/'
     | '/news/'
     | '/stories/'
@@ -246,6 +292,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   DonateRoute: typeof DonateRoute
@@ -278,6 +325,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -343,6 +397,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatWeDoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/$table': {
+      id: '/admin/$table'
+      path: '/$table'
+      fullPath: '/admin/$table'
+      preLoaderRoute: typeof AdminTableRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/events/': {
       id: '/events/'
       path: '/events'
@@ -395,9 +470,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminTableRoute: typeof AdminTableRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminTableRoute: AdminTableRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   DonateRoute: DonateRoute,
