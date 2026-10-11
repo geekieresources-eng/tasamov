@@ -40,11 +40,11 @@ function DonatePage() {
     const o: Record<string, unknown> = { frequency: freq };
     fd.forEach((v, k) => { if (v !== "") o[k] = v; });
     const p = schema.safeParse(o);
-    if (!p.success) return toast.error("Please enter a valid amount.");
+    if (!p.success) { toast.error("Please enter a valid amount."); return; }
     setBusy(true);
-    const { error } = await supabase.from("donation_records").insert(p.data);
+    const { error } = await supabase.from("donation_records").insert(p.data as never);
     setBusy(false);
-    if (error) return toast.error("Could not record your pledge.");
+    if (error) { toast.error("Could not record your pledge."); return; }
     toast.success("Thank you! Your pledge has been recorded.");
     if (s.payment_gateway_url) window.open(s.payment_gateway_url, "_blank", "noopener");
   }

@@ -66,12 +66,12 @@ function GetInvolved() {
     e.preventDefault();
     const { o, honeypot } = formData(e);
     if (honeypot) return;
-    const parsed = volSchema.safeParse({ ...o, consent: o.consent === "on" });
-    if (!parsed.success) return toast.error("Please complete the required fields and consent.");
+    const parsed = volSchema.safeParse({ ...o, consent: o["consent"] === "on" });
+    if (!parsed.success) { toast.error("Please complete the required fields and consent."); return; }
     setBusy("vol");
-    const { error } = await supabase.from("volunteers").insert(parsed.data);
+    const { error } = await supabase.from("volunteers").insert(parsed.data as never);
     setBusy(null);
-    if (error) return toast.error("Could not submit. Please try again.");
+    if (error) { toast.error("Could not submit. Please try again."); return; }
     toast.success("Thank you! Our team will be in touch.");
     e.currentTarget?.reset();
   }
@@ -80,11 +80,11 @@ function GetInvolved() {
     const { o, honeypot } = formData(e);
     if (honeypot) return;
     const parsed = partnerSchema.safeParse(o);
-    if (!parsed.success) return toast.error("Please complete the required fields.");
+    if (!parsed.success) { toast.error("Please complete the required fields."); return; }
     setBusy("p");
-    const { error } = await supabase.from("partnership_requests").insert(parsed.data);
+    const { error } = await supabase.from("partnership_requests").insert(parsed.data as never);
     setBusy(null);
-    if (error) return toast.error("Could not submit. Please try again.");
+    if (error) { toast.error("Could not submit. Please try again."); return; }
     toast.success("Thank you for your interest in partnering with TASAMOV.");
     e.currentTarget?.reset();
   }

@@ -39,11 +39,11 @@ function ContactPage() {
     const o: Record<string, unknown> = {};
     fd.forEach((v, k) => { if (v !== "" && k !== "website_hp") o[k] = v; });
     const p = schema.safeParse(o);
-    if (!p.success) return toast.error("Please fill in your name, a valid email and a message.");
+    if (!p.success) { toast.error("Please fill in your name, a valid email and a message."); return; }
     setBusy(true);
-    const { error } = await supabase.from("contact_messages").insert(p.data);
+    const { error } = await supabase.from("contact_messages").insert(p.data as never);
     setBusy(false);
-    if (error) return toast.error("Could not send. Please try again.");
+    if (error) { toast.error("Could not send. Please try again."); return; }
     toast.success("Message sent. Thank you for reaching out.");
     form.reset();
   }

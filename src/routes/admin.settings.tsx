@@ -26,7 +26,7 @@ function Settings() {
     const next: Record<string, string> = {};
     fd.forEach((v, k) => (next[k] = String(v).trim().slice(0, 500)));
     const { error } = await supabase.from("site_settings").update({ data: next }).eq("id", 1);
-    if (error) return toast.error("Only administrators can change settings.");
+    if (error) { toast.error("Only administrators can change settings."); return; }
     toast.success("Settings saved");
     qc.invalidateQueries({ queryKey: ["site_settings"] });
   }
