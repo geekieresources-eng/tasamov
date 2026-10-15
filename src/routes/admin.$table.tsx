@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { VideoEmbed } from "@/components/site";
 
 export const Route = createFileRoute("/admin/$table")({
   beforeLoad: ({ params }) => {
@@ -32,15 +33,31 @@ function slugify(s: string) {
   return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").slice(0, 80);
 }
 
-async function uploadFile(file: File, kind: "image" | "video"): Promise<string> {
+async function uploadFile(file: File, kind: "image" | "video", onProgress?: (p: number) => void): Promise<string> {
   const types = kind === "image" ? TYPES : VIDEO_TYPES;
   const max = kind === "image" ? MAX_BYTES : MAX_VIDEO_BYTES;
   if (!types.includes(file.type)) throw new Error(kind === "image" ? "Only JPG, PNG, WebP or GIF images are allowed." : "Only MP4, WebM, OGG or MOV videos are allowed.");
   if (file.size > max) throw new Error(kind === "image" ? "Images must be 10MB or smaller." : "Videos must be 50MB or smaller. For longer videos, upload to YouTube and paste the link.");
   const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || (kind === "image" ? "jpg" : "mp4");
   const path = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.${ext}`;
-  const { error } = await supabase.storage.from("media").upload(path, file, { contentType: file.type });
-  if (error) throw error;
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error("Please sign in again.");
+  const base = import.meta.env["VITE_SUPABASE_URL"] as string;
+  await new Promise<void>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${base}/storage/v1/object/media/${path}`);
+    xhr.setRequestHeader("Authorization", `Bearer ${session.access_token}`);
+    xhr.setRequestHeader("apikey", import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] as string);
+    xhr.setRequestHeader("Content-Type", file.type);
+    xhr.setRequestHeader("x-upsert", "false");
+    xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) onProgress?.(Math.round((ev.loaded / ev.total) * 100)); };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) { onProgress?.(100); resolve(); }
+      else { let m = "Upload failed"; try { m = JSON.parse(xhr.responseText).message || m; } catch { /* ignore */ } reject(new Error(m)); }
+    };
+    xhr.onerror = () => reject(new Error("Network error during upload."));
+    xhr.send(file);
+  });
   return `/api/public/media/${path}`;
 }
 
@@ -166,6 +183,8 @@ function FieldInput({ f, value, onChange }: { f: FieldDef; value: unknown; onCha
     queryFn: async () => (await db.from(rel!.table).select(`id, ${rel!.label}`).limit(500)).data as AnyRow[],
   });
   const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [localPreview, setLocalPreview] = useState("");
   const id = `f-${f.name}`;
   const v = (value ?? "") as string;
 
@@ -179,19 +198,36 @@ function FieldInput({ f, value, onChange }: { f: FieldDef; value: unknown; onCha
     input = <select id={id} value={v} onChange={(e) => onChange(e.target.value)} className="h-10 w-full border border-input bg-background px-3"><option value="">—</option>{opts.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>;
   } else if (f.type === "image" || f.type === "video") {
     const isImg = f.type === "image";
+    const src = localPreview || v;
     input = (
-      <div className="space-y-2">
-        {v && (isImg ? <img src={v} alt="" className="h-32 object-cover" /> : (v.startsWith("/api/public/media/") || /\.(mp4|webm|ogg|mov|m4v)$/i.test(v)) ? <video src={v} controls className="h-40" /> : <p className="text-sm text-muted-foreground">Linked video: {v}</p>)}
+      <div className="space-y-3 border border-border p-4">
+        {src ? (
+          <div className="space-y-1">
+            <p className="text-sm font-semibold">Preview</p>
+            {isImg ? <img src={src} alt="Preview" className="max-h-64 max-w-full object-contain" /> : localPreview ? <video src={localPreview} controls className="max-h-64 w-full" /> : <div className="max-w-md"><VideoEmbed url={v} title="Preview" /></div>}
+          </div>
+        ) : <p className="text-sm text-muted-foreground">No {isImg ? "photo" : "video"} selected yet.</p>}
         <p className="text-sm font-semibold">Option 1 — upload from your device</p>
-        <input id={id} type="file" accept={(isImg ? TYPES : VIDEO_TYPES).join(",")} disabled={uploading} onChange={async (e) => {
-          const file = e.target.files?.[0]; if (!file) return;
-          setUploading(true);
-          try { onChange(await uploadFile(file, isImg ? "image" : "video")); toast.success("Uploaded"); } catch (err) { toast.error((err as Error).message); }
+        <label htmlFor={id} className={`inline-flex h-10 cursor-pointer items-center bg-primary px-5 font-semibold text-primary-foreground hover:opacity-90 ${uploading ? "pointer-events-none opacity-60" : ""}`}>
+          {uploading ? "Uploading…" : `Choose ${isImg ? "photo" : "video"} file`}
+        </label>
+        <input id={id} type="file" className="sr-only" accept={(isImg ? TYPES : VIDEO_TYPES).join(",")} disabled={uploading} onChange={async (e) => {
+          const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
+          const local = URL.createObjectURL(file);
+          setLocalPreview(local); setProgress(0); setUploading(true);
+          try { onChange(await uploadFile(file, isImg ? "image" : "video", setProgress)); toast.success("Uploaded — check the preview, then click Save"); }
+          catch (err) { toast.error((err as Error).message); setLocalPreview(""); }
           setUploading(false);
         }} />
-        {uploading && <p className="text-sm">Uploading… please wait.</p>}
+        {uploading && (
+          <div className="space-y-1" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-3 w-full overflow-hidden bg-muted"><div className="h-full bg-gold transition-all" style={{ width: `${progress}%` }} /></div>
+            <p className="text-sm">{progress}% uploaded</p>
+          </div>
+        )}
         <p className="text-sm font-semibold">Option 2 — paste a link</p>
-        <Input placeholder={isImg ? "https://… image link" : "YouTube, Vimeo or direct video link"} value={v} onChange={(e) => onChange(e.target.value)} />
+        <Input placeholder={isImg ? "https://… image link" : "YouTube, Vimeo or direct video link"} value={v} onChange={(e) => { setLocalPreview(""); onChange(e.target.value); }} />
+        {v && <Button type="button" size="sm" variant="ghost" onClick={() => { setLocalPreview(""); onChange(""); }}>Remove</Button>}
       </div>
     );
   } else input = <Input id={id} type={f.type === "date" ? "date" : f.type === "number" ? "number" : f.type === "url" ? "url" : "text"} value={v} onChange={(e) => onChange(e.target.value)} placeholder={f.type === "slug" ? "auto-generated from title if blank" : undefined} />;
