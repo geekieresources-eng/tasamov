@@ -202,6 +202,7 @@ export const partnersQuery = queryOptions({
 
 /** Turn a YouTube/Vimeo URL into an embeddable player URL. */
 export function toEmbedUrl(url: string): { kind: "iframe" | "file"; src: string } {
+  if (url.startsWith("/api/public/media/") || /\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(url)) return { kind: "file", src: url };
   try {
     const u = new URL(url);
     const host = u.hostname.replace("www.", "");
