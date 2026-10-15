@@ -24,16 +24,20 @@ type AnyRow = any;
 const db = supabase as any;
 
 const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const VIDEO_TYPES = ["video/mp4", "video/webm", "video/ogg", "video/quicktime"];
 
 function slugify(s: string) {
   return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").slice(0, 80);
 }
 
-async function uploadImage(file: File): Promise<string> {
-  if (!TYPES.includes(file.type)) throw new Error("Only JPG, PNG, WebP or GIF images are allowed.");
-  if (file.size > MAX_BYTES) throw new Error("Images must be 10MB or smaller.");
-  const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+async function uploadFile(file: File, kind: "image" | "video"): Promise<string> {
+  const types = kind === "image" ? TYPES : VIDEO_TYPES;
+  const max = kind === "image" ? MAX_BYTES : MAX_VIDEO_BYTES;
+  if (!types.includes(file.type)) throw new Error(kind === "image" ? "Only JPG, PNG, WebP or GIF images are allowed." : "Only MP4, WebM, OGG or MOV videos are allowed.");
+  if (file.size > max) throw new Error(kind === "image" ? "Images must be 10MB or smaller." : "Videos must be 50MB or smaller. For longer videos, upload to YouTube and paste the link.");
+  const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || (kind === "image" ? "jpg" : "mp4");
   const path = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from("media").upload(path, file, { contentType: file.type });
   if (error) throw error;
@@ -114,7 +118,7 @@ function TableAdmin() {
 }
 
 function Editor({ def, row, onDone }: { def: TableDef; row: AnyRow; onDone: () => void }) {
-  const [vals, setVals] = useState<AnyRow>(() => ({ published: false, ...row }));
+  const [vals, setVals] = useState<AnyRow>(() => ({ published: true, ...row }));
   const [busy, setBusy] = useState(false);
   const set = (k: string, v: unknown) => setVals((p: AnyRow) => ({ ...p, [k]: v }));
 
@@ -173,17 +177,21 @@ function FieldInput({ f, value, onChange }: { f: FieldDef; value: unknown; onCha
   else if (f.type === "select") {
     const opts = rel ? relRows.map((r) => [r.id, r[rel.label]]) : (f.options ?? []).map((o) => [o, o]);
     input = <select id={id} value={v} onChange={(e) => onChange(e.target.value)} className="h-10 w-full border border-input bg-background px-3"><option value="">—</option>{opts.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>;
-  } else if (f.type === "image") {
+  } else if (f.type === "image" || f.type === "video") {
+    const isImg = f.type === "image";
     input = (
       <div className="space-y-2">
-        {v && <img src={v} alt="" className="h-32 object-cover" />}
-        <input id={id} type="file" accept={TYPES.join(",")} disabled={uploading} onChange={async (e) => {
+        {v && (isImg ? <img src={v} alt="" className="h-32 object-cover" /> : (v.startsWith("/api/public/media/") || /\.(mp4|webm|ogg|mov|m4v)$/i.test(v)) ? <video src={v} controls className="h-40" /> : <p className="text-sm text-muted-foreground">Linked video: {v}</p>)}
+        <p className="text-sm font-semibold">Option 1 — upload from your device</p>
+        <input id={id} type="file" accept={(isImg ? TYPES : VIDEO_TYPES).join(",")} disabled={uploading} onChange={async (e) => {
           const file = e.target.files?.[0]; if (!file) return;
           setUploading(true);
-          try { onChange(await uploadImage(file)); toast.success("Uploaded"); } catch (err) { toast.error((err as Error).message); }
+          try { onChange(await uploadFile(file, isImg ? "image" : "video")); toast.success("Uploaded"); } catch (err) { toast.error((err as Error).message); }
           setUploading(false);
         }} />
-        <Input placeholder="…or paste an image URL" value={v} onChange={(e) => onChange(e.target.value)} />
+        {uploading && <p className="text-sm">Uploading… please wait.</p>}
+        <p className="text-sm font-semibold">Option 2 — paste a link</p>
+        <Input placeholder={isImg ? "https://… image link" : "YouTube, Vimeo or direct video link"} value={v} onChange={(e) => onChange(e.target.value)} />
       </div>
     );
   } else input = <Input id={id} type={f.type === "date" ? "date" : f.type === "number" ? "number" : f.type === "url" ? "url" : "text"} value={v} onChange={(e) => onChange(e.target.value)} placeholder={f.type === "slug" ? "auto-generated from title if blank" : undefined} />;

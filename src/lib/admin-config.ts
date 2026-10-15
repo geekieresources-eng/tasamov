@@ -1,4 +1,4 @@
-export type FieldType = "text" | "textarea" | "date" | "number" | "bool" | "image" | "url" | "select" | "slug";
+export type FieldType = "text" | "textarea" | "date" | "number" | "bool" | "image" | "video" | "url" | "select" | "slug";
 export type FieldDef = { name: string; label: string; type: FieldType; options?: string[]; required?: boolean; hint?: string };
 export type TableDef = { table: string; label: string; titleField: string; fields: FieldDef[]; readOnly?: boolean; order?: string; notice?: string };
 
@@ -12,7 +12,7 @@ export const ADMIN_TABLES: TableDef[] = [
     { name: "event_date", label: "Date", type: "date" }, { name: "start_time", label: "Start time", type: "text" }, { name: "end_time", label: "End time", type: "text" },
     { name: "venue", label: "Venue", type: "text" }, { name: "location", label: "Location", type: "text" },
     { name: "description", label: "Description", type: "textarea" }, { name: "cover_url", label: "Featured image", type: "image" },
-    { name: "video_url", label: "Video URL (YouTube/Vimeo)", type: "url" }, { name: "registration_url", label: "Registration link", type: "url" },
+    { name: "video_url", label: "Video (upload or YouTube/Vimeo link)", type: "video" }, { name: "registration_url", label: "Registration link", type: "url" },
     { name: "contact_person", label: "Contact person", type: "text" }, pub] },
   { table: "programmes", label: "Programmes", titleField: "title", order: "sort_order", fields: [
     { name: "title", label: "Title", type: "text", required: true }, { name: "slug", label: "URL slug", type: "slug", required: true },
@@ -35,7 +35,7 @@ export const ADMIN_TABLES: TableDef[] = [
     { name: "photo_consent", label: "Photo consent obtained", type: "bool" }, { name: "guardian_consent_required", label: "Guardian consent required", type: "bool" },
     { name: "guardian_consent_obtained", label: "Guardian consent obtained", type: "bool" }, { name: "sensitive", label: "Sensitive content", type: "bool" }, pub] },
   { table: "videos", label: "Videos", titleField: "title", order: "video_date", fields: [
-    { name: "title", label: "Title", type: "text", required: true }, { name: "video_url", label: "Video URL (YouTube/Vimeo/MP4)", type: "url", required: true },
+    { name: "title", label: "Title", type: "text", required: true }, { name: "video_url", label: "Video (upload or YouTube/Vimeo link)", type: "video", required: true },
     { name: "description", label: "Description", type: "textarea" }, { name: "thumbnail_url", label: "Thumbnail", type: "image" },
     { name: "category", label: "Category", type: "text" }, { name: "event_id", label: "Event", type: "select" }, { name: "video_date", label: "Date", type: "date" }, pub] },
   { table: "stories", label: "Stories", titleField: "title", order: "story_date",
@@ -46,18 +46,18 @@ export const ADMIN_TABLES: TableDef[] = [
     { name: "category", label: "Category", type: "select", options: ["Restoration", "Hope", "Empowerment", "Widowhood Support", "Children", "Community Impact"] },
     { name: "summary", label: "Summary", type: "textarea" }, { name: "body", label: "Full narrative", type: "textarea" },
     { name: "before_text", label: "Before", type: "textarea" }, { name: "after_text", label: "After", type: "textarea" },
-    { name: "cover_url", label: "Featured image", type: "image" }, { name: "video_url", label: "Video testimony URL", type: "url" },
+    { name: "cover_url", label: "Featured image", type: "image" }, { name: "video_url", label: "Video testimony (upload or link)", type: "video" },
     { name: "programme_id", label: "Related programme", type: "select" }, { name: "consent_obtained", label: "Consent obtained", type: "bool" }, pub] },
   { table: "testimonials", label: "Testimonials", titleField: "name", order: "sort_order", fields: [
     { name: "name", label: "Name", type: "text", required: true }, { name: "role", label: "Role / context", type: "text" },
     { name: "quote", label: "Testimony", type: "textarea", required: true }, { name: "photo_url", label: "Photo", type: "image" },
-    { name: "video_url", label: "Video URL", type: "url" }, { name: "consent_obtained", label: "Consent obtained", type: "bool" }, order, pub] },
+    { name: "video_url", label: "Video (upload or link)", type: "video" }, { name: "consent_obtained", label: "Consent obtained", type: "bool" }, order, pub] },
   { table: "blog_posts", label: "Blog", titleField: "title", order: "published_at", fields: [
     { name: "title", label: "Title", type: "text", required: true }, { name: "slug", label: "URL slug", type: "slug", required: true },
     { name: "category", label: "Category", type: "select", options: ["News", "Outreach", "Announcements", "Testimonies", "Community Impact", "Evangelism", "Humanitarian Work", "Events"] },
     { name: "author", label: "Author", type: "text" }, { name: "published_at", label: "Publication date", type: "date" },
     { name: "excerpt", label: "Excerpt", type: "textarea" }, { name: "body", label: "Content", type: "textarea" },
-    { name: "cover_url", label: "Featured image", type: "image" }, { name: "video_url", label: "Video URL", type: "url" },
+    { name: "cover_url", label: "Featured image", type: "image" }, { name: "video_url", label: "Video (upload or link)", type: "video" },
     { name: "seo_description", label: "SEO description", type: "text" }, pub] },
   { table: "impact_statistics", label: "Impact Statistics", titleField: "label", order: "sort_order", fields: [
     { name: "label", label: "Label", type: "text", required: true }, { name: "value", label: "Value (use verified figures only)", type: "text" }, order, pub] },
