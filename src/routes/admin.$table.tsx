@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { VideoEmbed } from "@/components/site";
 
 export const Route = createFileRoute("/admin/$table")({
   beforeLoad: ({ params }) => {
@@ -32,7 +33,7 @@ function slugify(s: string) {
   return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").slice(0, 80);
 }
 
-async function uploadFile(file: File, kind: "image" | "video"): Promise<string> {
+async function uploadFile(file: File, kind: "image" | "video", onProgress?: (p: number) => void): Promise<string> {
   const types = kind === "image" ? TYPES : VIDEO_TYPES;
   const max = kind === "image" ? MAX_BYTES : MAX_VIDEO_BYTES;
   if (!types.includes(file.type)) throw new Error(kind === "image" ? "Only JPG, PNG, WebP or GIF images are allowed." : "Only MP4, WebM, OGG or MOV videos are allowed.");
@@ -41,12 +42,12 @@ async function uploadFile(file: File, kind: "image" | "video"): Promise<string> 
   const path = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.${ext}`;
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) throw new Error("Please sign in again.");
-  const base = import.meta.env.VITE_SUPABASE_URL as string;
+  const base = import.meta.env["VITE_SUPABASE_URL"] as string;
   await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `${base}/storage/v1/object/media/${path}`);
     xhr.setRequestHeader("Authorization", `Bearer ${session.access_token}`);
-    xhr.setRequestHeader("apikey", import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string);
+    xhr.setRequestHeader("apikey", import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] as string);
     xhr.setRequestHeader("Content-Type", file.type);
     xhr.setRequestHeader("x-upsert", "false");
     xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) onProgress?.(Math.round((ev.loaded / ev.total) * 100)); };
