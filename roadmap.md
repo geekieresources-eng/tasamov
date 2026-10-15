@@ -1,0 +1,3 @@
+- [ ] Update official contact settings and expose both WhatsApp numbers site-wide.
+- [ ] Add authenticated AI media descriptions/captions with admin review before saving.
+- [ ] Verify contact display and authenticated photo/video generation.
