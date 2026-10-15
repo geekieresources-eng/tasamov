@@ -118,7 +118,7 @@ function TableAdmin() {
 }
 
 function Editor({ def, row, onDone }: { def: TableDef; row: AnyRow; onDone: () => void }) {
-  const [vals, setVals] = useState<AnyRow>(() => ({ published: false, ...row }));
+  const [vals, setVals] = useState<AnyRow>(() => ({ published: true, ...row }));
   const [busy, setBusy] = useState(false);
   const set = (k: string, v: unknown) => setVals((p: AnyRow) => ({ ...p, [k]: v }));
 
