@@ -1,3 +1,3 @@
-- [ ] Update official contact settings and expose both WhatsApp numbers site-wide.
-- [ ] Add authenticated AI media descriptions/captions with admin review before saving.
-- [ ] Verify contact display and authenticated photo/video generation.
+- [x] Update official contact settings and expose both WhatsApp numbers site-wide.
+- [x] Add authenticated AI media descriptions/captions with admin review before saving.
+- [x] Verify contact display, authenticated photo/video generation, and saved video draft readback. Browser-unsupported video codecs show a clear error.

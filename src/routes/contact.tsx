@@ -29,7 +29,7 @@ const schema = z.object({
 function ContactPage() {
   const { data: s } = useSuspenseQuery(settingsQuery);
   const [busy, setBusy] = useState(false);
-  const wa = whatsappLink(s.whatsapp);
+  const whatsappNumbers = [s.whatsapp, s.whatsapp_secondary].filter((n): n is string => !!n);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -51,6 +51,7 @@ function ContactPage() {
   const items = [
     ["Phone", s.phone || "[Official Phone Number]"],
     ["WhatsApp", s.whatsapp || "[Official WhatsApp Number]"],
+    ...(s.whatsapp_secondary ? [["WhatsApp", s.whatsapp_secondary]] : []),
     ["Email", s.email || "[Official Email Address]"],
     ["Address", s.address || "[Office Address]"],
     ["Office Hours", s.office_hours || "[Office Hours]"],
@@ -61,9 +62,9 @@ function ContactPage() {
       <section className="container-page grid gap-14 py-24 md:grid-cols-2">
         <div>
           <dl className="space-y-6">
-            {items.map(([k, v]) => <div key={k}><dt className="eyebrow">{k}</dt><dd className="mt-1 font-display text-2xl text-primary">{v}</dd></div>)}
+            {items.map(([k, v], i) => <div key={`${k}-${i}`}><dt className="eyebrow">{k}</dt><dd className="mt-1 break-words font-display text-2xl text-primary">{v}</dd></div>)}
           </dl>
-          {wa && <Button asChild variant="hope" size="lg" className="mt-8"><a href={wa} target="_blank" rel="noopener noreferrer">Chat With TASAMOV on WhatsApp</a></Button>}
+          <div className="mt-8 flex flex-wrap gap-3">{whatsappNumbers.map((number) => <Button key={number} asChild variant="hope"><a href={whatsappLink(number) ?? "#"} target="_blank" rel="noopener noreferrer">WhatsApp {number}</a></Button>)}</div>
           {s.map_embed_url && <iframe src={s.map_embed_url} title="TASAMOV location map" className="mt-10 aspect-video w-full" loading="lazy" />}
         </div>
         <form onSubmit={submit} className="space-y-4 bg-card p-8 shadow-soft">

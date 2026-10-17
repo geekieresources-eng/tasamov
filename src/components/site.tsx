@@ -124,6 +124,8 @@ export function Footer() {
             <li>{s.phone || "[Official Phone Number]"}</li>
             <li>{s.email || "[Official Email Address]"}</li>
             <li>{s.address || "[Office Address]"}</li>
+            {s.office_hours && <li>{s.office_hours}</li>}
+            {[s.whatsapp, s.whatsapp_secondary].filter((n): n is string => !!n).map((n) => <li key={n}><a href={whatsappLink(n) ?? "#"} target="_blank" rel="noopener noreferrer">WhatsApp: {n}</a></li>)}
           </ul>
           {socials.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-3 text-sm">
