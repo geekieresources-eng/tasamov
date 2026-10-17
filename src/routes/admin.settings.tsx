@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/admin/settings")({ component: Settings });
 
 const GROUPS: [string, [keyof SiteSettings, string][]][] = [
-  ["Contact", [["phone", "Phone"], ["whatsapp", "WhatsApp number (with country code)"], ["email", "Email"], ["address", "Physical address"], ["office_hours", "Office hours"], ["map_embed_url", "Map embed URL"]]],
+  ["Contact", [["phone", "Phone"], ["whatsapp", "WhatsApp number (with country code)"], ["whatsapp_secondary", "Second WhatsApp number (with country code)"], ["email", "Email"], ["address", "Physical address"], ["office_hours", "Office hours"], ["map_embed_url", "Map embed URL"]]],
   ["Social media (leave blank if no official account)", [["facebook", "Facebook"], ["instagram", "Instagram"], ["youtube", "YouTube"], ["tiktok", "TikTok"], ["x", "X"]]],
   ["Donations", [["bank_name", "Bank Name"], ["account_name", "Account Name"], ["account_number", "Account Number"], ["payment_gateway_url", "Payment gateway link"], ["donation_note", "Donation note"]]],
 ];
@@ -23,7 +23,7 @@ function Settings() {
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const next: Record<string, string> = {};
+    const next: Record<string, string> = { ...data };
     fd.forEach((v, k) => (next[k] = String(v).trim().slice(0, 500)));
     const { error } = await supabase.from("site_settings").update({ data: next }).eq("id", 1);
     if (error) { toast.error("Only administrators can change settings."); return; }

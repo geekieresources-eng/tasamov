@@ -9,6 +9,7 @@ export type SiteSettings = Partial<
   Record<
     | "phone"
     | "whatsapp"
+    | "whatsapp_secondary"
     | "email"
     | "address"
     | "office_hours"
@@ -244,7 +245,7 @@ export function formatDate(d?: string | null) {
 
 export function whatsappLink(num?: string) {
   if (!num) return null;
-  const digits = num.replace(/[^\d]/g, "");
+  const digits = num.split(/[,;]/)[0]?.replace(/[^\d]/g, "").replace(/^2340/, "234");
   return digits ? `https://wa.me/${digits}` : null;
 }
 

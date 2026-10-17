@@ -14,3 +14,5 @@
 - Admin CRUD is config-driven from `src/lib/admin-config.ts`; add a table there instead of writing new admin pages.
 - Media bucket is private (workspace blocks public buckets); images are served through `/api/public/media/$` and stored as that path in `*_url` columns.
 - Staff access = row in `user_roles` (admin/editor); the first account to sign up becomes admin via trigger.
+- AI media drafting uses an admin-verified server function and Responses streaming; video input is five browser-sampled frames, explicitly not audio/subtitles, and reviewed drafts populate existing media fields before Save.
+- Preserve unedited site settings keys on contact saves because settings also holds persistent AI provider-denial state.
