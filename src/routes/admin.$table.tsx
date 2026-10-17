@@ -173,7 +173,7 @@ function Editor({ def, row, onDone }: { def: TableDef; row: AnyRow; onDone: () =
       <div className="flex items-center justify-between"><h1 className="text-3xl text-primary">{row.id ? "Edit" : "New"} — {def.label}</h1><Button type="button" variant="ghost" onClick={onDone}>Cancel</Button></div>
       {def.notice && <p className="border-l-4 border-gold bg-gold-soft p-4 text-sm">{def.notice}</p>}
       <div className="space-y-5 bg-card p-6 shadow-soft">
-        {def.fields.map((f) => <FieldInput key={f.name} f={f} value={vals[f.name]} onChange={(v) => set(f.name, v)} aiEnabled={isAdmin && ((def.table === "photos" && f.name === "file_url") || (def.table === "videos" && f.name === "video_url"))} onDraft={(kind, draft) => setVals((previous: AnyRow) => ({ ...previous, ...mediaDraftFields(kind, draft) })) />)}
+        {def.fields.map((f) => <FieldInput key={f.name} f={f} value={vals[f.name]} onChange={(v) => set(f.name, v)} aiEnabled={isAdmin && ((def.table === "photos" && f.name === "file_url") || (def.table === "videos" && f.name === "video_url"))} onDraft={(kind, draft) => setVals((previous: AnyRow) => ({ ...previous, ...mediaDraftFields(kind, draft) }))} />)}
       </div>
       <Button type="submit" size="lg" disabled={busy}>{busy ? "Saving…" : "Save"}</Button>
     </form>
