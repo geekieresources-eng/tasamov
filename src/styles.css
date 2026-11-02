@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Work Sans", system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -57,53 +57,53 @@
 
 :root {
   --radius: 0.25rem;
-  /* Ivory / white base */
-  --background: oklch(0.985 0.006 85);
-  --foreground: oklch(0.22 0.04 310);
-  --ivory: oklch(0.965 0.014 85);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 310);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 310);
-  /* Royal purple: dignity */
-  --primary: oklch(0.36 0.12 310);
-  --primary-deep: oklch(0.22 0.08 310);
-  --primary-foreground: oklch(0.985 0.006 85);
-  /* Gold: value and restoration */
-  --gold: oklch(0.74 0.13 78);
-  --gold-soft: oklch(0.93 0.05 85);
-  --gold-foreground: oklch(0.22 0.04 310);
-  /* Humanitarian green: action, used sparingly */
-  --hope: oklch(0.42 0.09 155);
-  --hope-foreground: oklch(0.985 0.006 85);
-  --secondary: oklch(0.95 0.02 85);
-  --secondary-foreground: oklch(0.3 0.08 310);
-  --muted: oklch(0.955 0.01 85);
-  --muted-foreground: oklch(0.45 0.03 310);
-  --accent: oklch(0.94 0.025 310);
-  --accent-foreground: oklch(0.3 0.1 310);
-  --destructive: oklch(0.55 0.2 27);
+  /* Warm ivory base */
+  --background: oklch(0.977 0.008 95);
+  --foreground: oklch(0.26 0.025 160);
+  --ivory: oklch(0.958 0.012 95);
+  --card: oklch(0.995 0.004 95);
+  --card-foreground: oklch(0.26 0.025 160);
+  --popover: oklch(0.995 0.004 95);
+  --popover-foreground: oklch(0.26 0.025 160);
+  /* Deep emerald: dignity, growth, trust */
+  --primary: oklch(0.4 0.085 163);
+  --primary-deep: oklch(0.25 0.055 163);
+  --primary-foreground: oklch(0.977 0.008 95);
+  /* Antique gold: value and restoration */
+  --gold: oklch(0.68 0.105 82);
+  --gold-soft: oklch(0.935 0.04 90);
+  --gold-foreground: oklch(0.28 0.03 150);
+  /* Fresh green: action, used sparingly */
+  --hope: oklch(0.52 0.1 150);
+  --hope-foreground: oklch(0.977 0.008 95);
+  --secondary: oklch(0.945 0.015 95);
+  --secondary-foreground: oklch(0.3 0.045 160);
+  --muted: oklch(0.95 0.01 95);
+  --muted-foreground: oklch(0.46 0.02 160);
+  --accent: oklch(0.925 0.022 155);
+  --accent-foreground: oklch(0.3 0.05 160);
+  --destructive: oklch(0.53 0.18 27);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.89 0.015 85);
-  --input: oklch(0.86 0.02 85);
-  --ring: oklch(0.74 0.13 78);
-  --chart-1: oklch(0.36 0.12 310);
-  --chart-2: oklch(0.74 0.13 78);
-  --chart-3: oklch(0.42 0.09 155);
-  --chart-4: oklch(0.55 0.1 310);
-  --chart-5: oklch(0.6 0.08 60);
-  --sidebar: oklch(0.22 0.08 310);
-  --sidebar-foreground: oklch(0.95 0.01 85);
-  --sidebar-primary: oklch(0.74 0.13 78);
-  --sidebar-primary-foreground: oklch(0.22 0.04 310);
-  --sidebar-accent: oklch(0.3 0.09 310);
-  --sidebar-accent-foreground: oklch(0.98 0.01 85);
+  --border: oklch(0.895 0.012 95);
+  --input: oklch(0.87 0.015 95);
+  --ring: oklch(0.68 0.105 82);
+  --chart-1: oklch(0.4 0.085 163);
+  --chart-2: oklch(0.68 0.105 82);
+  --chart-3: oklch(0.52 0.1 150);
+  --chart-4: oklch(0.58 0.07 175);
+  --chart-5: oklch(0.62 0.07 65);
+  --sidebar: oklch(0.24 0.05 163);
+  --sidebar-foreground: oklch(0.95 0.01 95);
+  --sidebar-primary: oklch(0.68 0.105 82);
+  --sidebar-primary-foreground: oklch(0.26 0.03 150);
+  --sidebar-accent: oklch(0.31 0.055 163);
+  --sidebar-accent-foreground: oklch(0.98 0.01 95);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.74 0.13 78);
+  --sidebar-ring: oklch(0.68 0.105 82);
 
-  --gradient-hero: linear-gradient(90deg, oklch(0.18 0.07 310 / 0.88) 0%, oklch(0.2 0.07 310 / 0.6) 45%, oklch(0.2 0.07 310 / 0.1) 100%);
-  --gradient-veil: linear-gradient(180deg, transparent 30%, oklch(0.16 0.06 310 / 0.85) 100%);
-  --shadow-soft: 0 20px 50px -25px oklch(0.22 0.08 310 / 0.35);
+  --gradient-hero: linear-gradient(90deg, oklch(0.2 0.05 163 / 0.9) 0%, oklch(0.22 0.05 163 / 0.62) 45%, oklch(0.22 0.05 163 / 0.12) 100%);
+  --gradient-veil: linear-gradient(180deg, transparent 30%, oklch(0.18 0.045 163 / 0.88) 100%);
+  --shadow-soft: 0 20px 50px -25px oklch(0.25 0.055 163 / 0.35);
 }
 
 @layer base {
@@ -123,9 +123,9 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.08;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
   :focus-visible {
     outline: 2px solid var(--color-gold);
