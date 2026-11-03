@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Menu, X, ChevronLeft, ChevronRight, Share2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { settingsQuery, toEmbedUrl, whatsappLink, type Row } from "@/lib/content";
+import logoAsset from "@/assets/tasamov_logo.png.asset.json";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -22,14 +23,12 @@ const NAV = [
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label="TASAMOV home">
-      <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-gold font-display text-lg font-bold text-gold">
-        T
-      </span>
+      <img src={logoAsset.url} alt="" width={220} height={190} className="h-12 w-auto" />
       <span className="leading-tight">
         <span className={`block font-display text-xl font-bold tracking-wide ${light ? "text-primary-foreground" : "text-primary"}`}>
           TASAMOV
         </span>
-        <span className={`block text-[0.68rem] uppercase tracking-[0.18em] ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
+        <span className={`block whitespace-nowrap text-[0.68rem] uppercase tracking-[0.18em] ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
           Tabitha Sisters & Men of Valour
         </span>
       </span>
