@@ -41,7 +41,10 @@ function AdminLayout() {
   return (
     <div className="min-h-screen md:grid md:grid-cols-[15rem_1fr]">
       <aside className="bg-sidebar text-sidebar-foreground md:min-h-screen">
-        <div className="p-5 font-display text-2xl text-sidebar-primary">TASAMOV Admin</div>
+<div className="flex items-center gap-3 p-5">
+          <img src={logoAsset.url} alt="TASAMOV logo" width={220} height={190} className="h-10 w-auto" />
+          <span className="font-display text-2xl text-sidebar-primary">TASAMOV Admin</span>
+        </div>
         <nav className="flex gap-1 overflow-x-auto pb-4 text-sm md:block">
           <Link to="/admin" activeOptions={{ exact: true }} className={link} activeProps={active}>Dashboard</Link>
           {ADMIN_TABLES.map((t) => (
