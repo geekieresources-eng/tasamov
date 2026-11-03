@@ -28,7 +28,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <span className={`block font-display text-xl font-bold tracking-wide ${light ? "text-primary-foreground" : "text-primary"}`}>
           TASAMOV
         </span>
-        <span className={`block text-[0.68rem] uppercase tracking-[0.18em] ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
+        <span className={`block whitespace-nowrap text-[0.68rem] uppercase tracking-[0.18em] ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
           Tabitha Sisters & Men of Valour
         </span>
       </span>
