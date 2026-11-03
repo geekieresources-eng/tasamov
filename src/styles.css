@@ -57,53 +57,53 @@
 
 :root {
   --radius: 0.25rem;
-  /* Warm ivory base */
-  --background: oklch(0.977 0.008 95);
-  --foreground: oklch(0.26 0.025 160);
-  --ivory: oklch(0.958 0.012 95);
-  --card: oklch(0.995 0.004 95);
-  --card-foreground: oklch(0.26 0.025 160);
-  --popover: oklch(0.995 0.004 95);
-  --popover-foreground: oklch(0.26 0.025 160);
-  /* Deep emerald: dignity, growth, trust */
-  --primary: oklch(0.4 0.085 163);
-  --primary-deep: oklch(0.25 0.055 163);
-  --primary-foreground: oklch(0.977 0.008 95);
-  /* Antique gold: value and restoration */
-  --gold: oklch(0.68 0.105 82);
-  --gold-soft: oklch(0.935 0.04 90);
-  --gold-foreground: oklch(0.28 0.03 150);
-  /* Fresh green: action, used sparingly */
-  --hope: oklch(0.52 0.1 150);
-  --hope-foreground: oklch(0.977 0.008 95);
-  --secondary: oklch(0.945 0.015 95);
-  --secondary-foreground: oklch(0.3 0.045 160);
-  --muted: oklch(0.95 0.01 95);
-  --muted-foreground: oklch(0.46 0.02 160);
-  --accent: oklch(0.925 0.022 155);
-  --accent-foreground: oklch(0.3 0.05 160);
-  --destructive: oklch(0.53 0.18 27);
+  /* Clean warm-white base */
+  --background: oklch(0.985 0.004 90);
+  --foreground: oklch(0.25 0.035 268);
+  --ivory: oklch(0.962 0.008 92);
+  --card: oklch(0.995 0.003 90);
+  --card-foreground: oklch(0.25 0.035 268);
+  --popover: oklch(0.995 0.003 90);
+  --popover-foreground: oklch(0.25 0.035 268);
+  /* TASAMOV royal blue from the crest: authority, faith, trust */
+  --primary: oklch(0.37 0.13 268);
+  --primary-deep: oklch(0.25 0.085 268);
+  --primary-foreground: oklch(0.985 0.004 90);
+  /* Crest gold: value and restoration */
+  --gold: oklch(0.74 0.13 88);
+  --gold-soft: oklch(0.94 0.045 90);
+  --gold-foreground: oklch(0.27 0.06 268);
+  /* Flame red: action, used sparingly */
+  --hope: oklch(0.53 0.2 27);
+  --hope-foreground: oklch(0.985 0.004 90);
+  --secondary: oklch(0.94 0.015 268);
+  --secondary-foreground: oklch(0.32 0.07 268);
+  --muted: oklch(0.955 0.008 92);
+  --muted-foreground: oklch(0.45 0.025 268);
+  --accent: oklch(0.92 0.03 268);
+  --accent-foreground: oklch(0.3 0.08 268);
+  --destructive: oklch(0.53 0.2 27);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.895 0.012 95);
-  --input: oklch(0.87 0.015 95);
-  --ring: oklch(0.68 0.105 82);
-  --chart-1: oklch(0.4 0.085 163);
-  --chart-2: oklch(0.68 0.105 82);
-  --chart-3: oklch(0.52 0.1 150);
-  --chart-4: oklch(0.58 0.07 175);
-  --chart-5: oklch(0.62 0.07 65);
-  --sidebar: oklch(0.24 0.05 163);
-  --sidebar-foreground: oklch(0.95 0.01 95);
-  --sidebar-primary: oklch(0.68 0.105 82);
-  --sidebar-primary-foreground: oklch(0.26 0.03 150);
-  --sidebar-accent: oklch(0.31 0.055 163);
-  --sidebar-accent-foreground: oklch(0.98 0.01 95);
+  --border: oklch(0.9 0.012 92);
+  --input: oklch(0.88 0.015 268);
+  --ring: oklch(0.74 0.13 88);
+  --chart-1: oklch(0.37 0.13 268);
+  --chart-2: oklch(0.74 0.13 88);
+  --chart-3: oklch(0.53 0.2 27);
+  --chart-4: oklch(0.55 0.1 268);
+  --chart-5: oklch(0.65 0.1 65);
+  --sidebar: oklch(0.25 0.085 268);
+  --sidebar-foreground: oklch(0.95 0.01 92);
+  --sidebar-primary: oklch(0.74 0.13 88);
+  --sidebar-primary-foreground: oklch(0.27 0.06 268);
+  --sidebar-accent: oklch(0.32 0.09 268);
+  --sidebar-accent-foreground: oklch(0.97 0.01 92);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.68 0.105 82);
+  --sidebar-ring: oklch(0.74 0.13 88);
 
-  --gradient-hero: linear-gradient(90deg, oklch(0.2 0.05 163 / 0.9) 0%, oklch(0.22 0.05 163 / 0.62) 45%, oklch(0.22 0.05 163 / 0.12) 100%);
-  --gradient-veil: linear-gradient(180deg, transparent 30%, oklch(0.18 0.045 163 / 0.88) 100%);
-  --shadow-soft: 0 20px 50px -25px oklch(0.25 0.055 163 / 0.35);
+  --gradient-hero: linear-gradient(90deg, oklch(0.22 0.08 268 / 0.92) 0%, oklch(0.24 0.085 268 / 0.65) 45%, oklch(0.24 0.085 268 / 0.12) 100%);
+  --gradient-veil: linear-gradient(180deg, transparent 30%, oklch(0.2 0.075 268 / 0.88) 100%);
+  --shadow-soft: 0 20px 50px -25px oklch(0.25 0.085 268 / 0.35);
 }
 
 @layer base {
