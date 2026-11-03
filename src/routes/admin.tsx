@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ADMIN_TABLES } from "@/lib/admin-config";
 import { Button } from "@/components/ui/button";
+import logoAsset from "@/assets/tasamov_logo.png.asset.json";
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
