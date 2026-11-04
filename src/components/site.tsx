@@ -345,12 +345,12 @@ export function GetInvolvedBand() {
       <div className="container-page py-20 md:py-28">
         <p className="eyebrow">Get involved</p>
         <h2 className="mt-3 max-w-2xl text-4xl md:text-5xl">You Can Make a Difference</h2>
-        <div className="mt-12 grid gap-px overflow-hidden bg-primary-foreground/15 md:grid-cols-4">
+        <div className="mt-12 grid gap-px overflow-hidden bg-primary-foreground/15 sm:grid-cols-2 lg:grid-cols-4">
           {paths.map((p) => (
-            <div key={p.t} className="flex flex-col bg-primary p-8">
+            <div key={p.t} className="flex min-w-0 flex-col bg-primary p-6 sm:p-8">
               <h3 className="text-2xl">{p.t}</h3>
               <p className="mt-3 flex-1 text-primary-foreground/75">{p.d}</p>
-              <Button asChild variant={p.v} className="mt-6 self-start">
+              <Button asChild variant={p.v} className="mt-6 w-full self-start whitespace-normal justify-center sm:w-auto sm:self-start">
                 <Link to={p.to}>{p.t}</Link>
               </Button>
             </div>
