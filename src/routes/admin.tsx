@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ADMIN_TABLES } from "@/lib/admin-config";
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/tasamov_logo.png.asset.json";
+import { Logo } from "@/components/site";
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
@@ -40,13 +40,12 @@ function AdminLayout() {
   const link = "block px-4 py-2 text-sidebar-foreground/80 hover:bg-sidebar-accent";
   const active = { className: "bg-sidebar-accent text-sidebar-primary" };
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[15rem_1fr]">
+    <div className="min-h-screen md:grid md:grid-cols-[16rem_1fr]">
       <aside className="bg-sidebar text-sidebar-foreground md:min-h-screen">
-<div className="flex items-center gap-3 p-5">
-          <img src={logoAsset.url} alt="TASAMOV logo" width={220} height={190} className="h-10 w-auto" />
-          <span className="font-display text-2xl text-sidebar-primary">TASAMOV Admin</span>
+        <div className="border-b border-sidebar-border/70 px-4 py-3.5 md:px-5 md:py-5">
+          <Logo color="sidebar" size="sm" label="TASAMOV Admin" tagline={false} asLink={false} />
         </div>
-        <nav className="flex gap-1 overflow-x-auto pb-4 text-sm md:block">
+        <nav className="flex gap-1 overflow-x-auto px-2 pb-3 text-sm md:block md:px-3 md:pb-4 md:pt-2">
           <Link to="/admin" activeOptions={{ exact: true }} className={link} activeProps={active}>Dashboard</Link>
           {ADMIN_TABLES.map((t) => (
             <Link key={t.table} to="/admin/$table" params={{ table: t.table }} className={link} activeProps={active}>{t.label}</Link>
@@ -56,7 +55,7 @@ function AdminLayout() {
           <button onClick={signOut} className={`${link} w-full text-left`}>Sign out</button>
         </nav>
       </aside>
-      <div className="bg-ivory p-6 md:p-10"><Outlet /></div>
+      <div className="bg-ivory p-4 sm:p-6 md:p-10"><Outlet /></div>
     </div>
   );
 }

@@ -37,10 +37,10 @@ function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ivory px-4">
-      <div className="w-full max-w-md bg-card p-10 shadow-soft">
-        <Logo />
-        <h1 className="mt-8 text-3xl text-primary">{mode === "in" ? "Admin sign in" : "Create account"}</h1>
+    <div className="flex min-h-screen items-center justify-center bg-ivory px-4 py-8">
+      <div className="w-full max-w-md bg-card p-6 shadow-soft sm:p-10">
+        <Logo size="md" />
+        <h1 className="mt-6 text-2xl text-primary sm:mt-8 sm:text-3xl">{mode === "in" ? "Admin sign in" : "Create account"}</h1>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <Input name="email" type="email" required placeholder="Email" aria-label="Email" className="h-12" />
           <Input name="password" type="password" required minLength={8} placeholder="Password" aria-label="Password" className="h-12" />
