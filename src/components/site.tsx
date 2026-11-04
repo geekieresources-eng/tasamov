@@ -161,8 +161,8 @@ export function Footer() {
   const socials = (["facebook", "instagram", "youtube", "tiktok", "x"] as const).filter((k) => s[k]);
   return (
     <footer className="bg-primary-deep text-primary-foreground">
-      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-4 lg:py-16">
-        <div className="min-w-0 sm:col-span-2">
+      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)] lg:py-16">
+        <div className="min-w-0 sm:col-span-2 lg:col-span-1">
           <Logo color="light" size="lg" />
           <p className="mt-5 max-w-md text-primary-foreground/75 md:mt-6">
             A Christian evangelical and humanitarian ministry lifting people from a place of need to a place of
