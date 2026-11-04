@@ -162,7 +162,7 @@ export function Footer() {
   return (
     <footer className="bg-primary-deep text-primary-foreground">
       <div className="container-page grid gap-10 py-12 md:grid-cols-4 md:gap-12 md:py-16">
-        <div className="md:col-span-2">
+        <div className="min-w-0 md:col-span-2">
           <Logo color="light" size="lg" />
           <p className="mt-5 max-w-md text-primary-foreground/75 md:mt-6">
             A Christian evangelical and humanitarian ministry lifting people from a place of need to a place of
@@ -170,17 +170,17 @@ export function Footer() {
           </p>
           <p className="mt-4 font-display text-lg italic text-gold">James 1:27</p>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="eyebrow mb-4">Explore</h2>
-          <ul className="space-y-2 text-primary-foreground/80">
+          <ul className="space-y-2 break-words text-primary-foreground/80">
             {NAV.slice(1, 9).map((n) => (
               <li key={n.to}><Link to={n.to} className="hover:text-gold">{n.label}</Link></li>
             ))}
           </ul>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="eyebrow mb-4">Contact</h2>
-          <ul className="space-y-2 text-primary-foreground/80">
+          <ul className="space-y-2 break-words text-primary-foreground/80">
             <li>{s.phone || "[Official Phone Number]"}</li>
             <li>{s.email || "[Official Email Address]"}</li>
             <li>{s.address || "[Office Address]"}</li>
