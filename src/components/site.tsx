@@ -161,8 +161,8 @@ export function Footer() {
   const socials = (["facebook", "instagram", "youtube", "tiktok", "x"] as const).filter((k) => s[k]);
   return (
     <footer className="bg-primary-deep text-primary-foreground">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-4 md:gap-12 md:py-16">
-        <div className="md:col-span-2">
+      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)] lg:py-16">
+        <div className="min-w-0 sm:col-span-2 lg:col-span-1">
           <Logo color="light" size="lg" />
           <p className="mt-5 max-w-md text-primary-foreground/75 md:mt-6">
             A Christian evangelical and humanitarian ministry lifting people from a place of need to a place of
@@ -170,17 +170,17 @@ export function Footer() {
           </p>
           <p className="mt-4 font-display text-lg italic text-gold">James 1:27</p>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="eyebrow mb-4">Explore</h2>
-          <ul className="space-y-2 text-primary-foreground/80">
+          <ul className="space-y-2 break-words text-primary-foreground/80">
             {NAV.slice(1, 9).map((n) => (
               <li key={n.to}><Link to={n.to} className="hover:text-gold">{n.label}</Link></li>
             ))}
           </ul>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="eyebrow mb-4">Contact</h2>
-          <ul className="space-y-2 text-primary-foreground/80">
+          <ul className="space-y-2 break-words text-primary-foreground/80">
             <li>{s.phone || "[Official Phone Number]"}</li>
             <li>{s.email || "[Official Email Address]"}</li>
             <li>{s.address || "[Office Address]"}</li>
@@ -345,12 +345,12 @@ export function GetInvolvedBand() {
       <div className="container-page py-20 md:py-28">
         <p className="eyebrow">Get involved</p>
         <h2 className="mt-3 max-w-2xl text-4xl md:text-5xl">You Can Make a Difference</h2>
-        <div className="mt-12 grid gap-px overflow-hidden bg-primary-foreground/15 md:grid-cols-4">
+        <div className="mt-12 grid gap-px overflow-hidden bg-primary-foreground/15 sm:grid-cols-2 lg:grid-cols-4">
           {paths.map((p) => (
-            <div key={p.t} className="flex flex-col bg-primary p-8">
+            <div key={p.t} className="flex min-w-0 flex-col bg-primary p-6 sm:p-8">
               <h3 className="text-2xl">{p.t}</h3>
               <p className="mt-3 flex-1 text-primary-foreground/75">{p.d}</p>
-              <Button asChild variant={p.v} className="mt-6 self-start">
+              <Button asChild variant={p.v} className="mt-6 w-full self-start whitespace-normal justify-center sm:w-auto sm:self-start">
                 <Link to={p.to}>{p.t}</Link>
               </Button>
             </div>
