@@ -20,19 +20,77 @@ const NAV = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-export function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <Link to="/" className="flex items-center gap-3" aria-label="TASAMOV home">
-      <img src={logoAsset.url} alt="" width={220} height={190} className="h-12 w-auto" />
-      <span className="leading-tight">
-        <span className={`block font-display text-xl font-bold tracking-wide ${light ? "text-primary-foreground" : "text-primary"}`}>
-          TASAMOV
-        </span>
-        <span className={`block whitespace-nowrap text-[0.68rem] uppercase tracking-[0.18em] ${light ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
-          Tabitha Sisters & Men of Valour
-        </span>
+/** Crest scale steps: smallest for tight rails, largest for the footer. */
+const LOGO_SIZES = {
+  sm: {
+    crest: "h-8 sm:h-9",
+    word: "text-lg sm:text-xl",
+    tag: "text-[0.55rem] tracking-[0.1em] sm:text-[0.6rem] sm:tracking-[0.14em]",
+    gap: "gap-2.5",
+  },
+  md: {
+    crest: "h-9 sm:h-11 lg:h-12",
+    word: "text-lg sm:text-xl",
+    tag: "text-[0.55rem] tracking-[0.1em] sm:text-[0.62rem] sm:tracking-[0.15em] lg:text-[0.68rem] lg:tracking-[0.18em]",
+    gap: "gap-2.5 sm:gap-3",
+  },
+  lg: {
+    crest: "h-11 sm:h-12 lg:h-14",
+    word: "text-xl sm:text-2xl",
+    tag: "text-[0.58rem] tracking-[0.12em] sm:text-[0.66rem] sm:tracking-[0.16em] lg:text-[0.72rem] lg:tracking-[0.2em]",
+    gap: "gap-3",
+  },
+} as const;
+
+const LOGO_TONES = {
+  primary: { word: "text-primary", tag: "text-muted-foreground" },
+  light: { word: "text-primary-foreground", tag: "text-primary-foreground/70" },
+  sidebar: { word: "text-sidebar-primary", tag: "text-sidebar-foreground/70" },
+} as const;
+
+export function Logo({
+  color = "primary",
+  size = "md",
+  label = "TASAMOV",
+  tagline = true,
+  asLink = true,
+  className = "",
+}: {
+  color?: keyof typeof LOGO_TONES;
+  size?: keyof typeof LOGO_SIZES;
+  label?: string;
+  tagline?: boolean;
+  asLink?: boolean;
+  className?: string;
+}) {
+  const s = LOGO_SIZES[size];
+  const t = LOGO_TONES[color];
+  const body = (
+    <>
+      <img
+        src={logoAsset.url}
+        alt=""
+        width={220}
+        height={190}
+        className={`${s.crest} w-auto shrink-0 object-contain`}
+      />
+      <span className="min-w-0 leading-tight">
+        <span className={`block truncate font-display font-bold tracking-wide ${s.word} ${t.word}`}>{label}</span>
+        {tagline && (
+          <span className={`mt-0.5 block truncate uppercase ${s.tag} ${t.tag}`}>
+            Tabitha Sisters & Men of Valour
+          </span>
+        )}
       </span>
+    </>
+  );
+  const cls = `flex min-w-0 items-center ${s.gap} ${className}`;
+  return asLink ? (
+    <Link to="/" className={cls} aria-label={`${label} home`}>
+      {body}
     </Link>
+  ) : (
+    <div className={cls}>{body}</div>
   );
 }
 
@@ -45,8 +103,8 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-gold focus:p-2">
         Skip to content
       </a>
-      <div className="container-page flex h-20 items-center justify-between gap-6">
-        <Logo />
+      <div className="container-page flex h-16 items-center justify-between gap-3 sm:h-20 sm:gap-6">
+        <Logo size="md" />
         <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
           {NAV.slice(1).map((n) => (
             <Link
@@ -59,12 +117,12 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Button asChild variant="gold" className="hidden sm:inline-flex">
             <Link to="/donate">Donate</Link>
           </Button>
           <button
-            className="grid h-11 w-11 place-items-center xl:hidden"
+            className="grid h-10 w-10 shrink-0 place-items-center sm:h-11 sm:w-11 xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -74,16 +132,19 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="border-t border-border bg-background xl:hidden">
-          <ul className="container-page grid gap-1 py-4">
+        <nav aria-label="Mobile" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background xl:hidden">
+          <ul className="container-page grid gap-0.5 py-3">
             {NAV.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="block py-3 text-lg font-display font-semibold text-primary">
+                <Link
+                  to={n.to}
+                  className="block py-2.5 font-display text-base font-semibold text-primary sm:py-3 sm:text-lg"
+                >
                   {n.label}
                 </Link>
               </li>
             ))}
-            <li className="pt-2">
+            <li className="pt-2 pb-1">
               <Button asChild variant="gold" size="lg" className="w-full">
                 <Link to="/donate">Donate</Link>
               </Button>
@@ -100,10 +161,10 @@ export function Footer() {
   const socials = (["facebook", "instagram", "youtube", "tiktok", "x"] as const).filter((k) => s[k]);
   return (
     <footer className="bg-primary-deep text-primary-foreground">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-4">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-4 md:gap-12 md:py-16">
         <div className="md:col-span-2">
-          <Logo light />
-          <p className="mt-6 max-w-md text-primary-foreground/75">
+          <Logo color="light" size="lg" />
+          <p className="mt-5 max-w-md text-primary-foreground/75 md:mt-6">
             A Christian evangelical and humanitarian ministry lifting people from a place of need to a place of
             dignity, purpose and impact.
           </p>
@@ -138,7 +199,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-primary-foreground/10">
-        <div className="container-page flex flex-col justify-between gap-2 py-6 text-sm text-primary-foreground/60 sm:flex-row">
+        <div className="container-page flex flex-col justify-between gap-2 py-5 text-sm text-primary-foreground/60 sm:flex-row sm:py-6">
           <span>© {new Date().getFullYear()} Tabitha Sisters and Men of Valour Evangelical Ministry</span>
           <Link to="/admin" className="hover:text-gold">Admin</Link>
         </div>
