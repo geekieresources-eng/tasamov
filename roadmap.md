@@ -2,3 +2,4 @@
 - [x] Add authenticated AI media descriptions/captions with admin review before saving.
 - [x] Verify contact display, authenticated photo/video generation, and saved video draft readback. Browser-unsupported video codecs show a clear error.
 - [x] Improve crest sizing and spacing across mobile header, footer, phone menu, admin sidebar and sign-in card; no clipped brand text at 360/390/768/1280/1440.
+- [x] Keep the "Support an Outreach" button and footer contact details inside the page edge on tablets; no sideways scrolling at 390-1280.
