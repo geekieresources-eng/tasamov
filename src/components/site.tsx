@@ -105,7 +105,7 @@ export function Header() {
       </a>
       <div className="container-page flex h-16 items-center justify-between gap-3 sm:h-20 sm:gap-6">
         <Logo size="md" />
-        <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-3 xl:flex">
           {NAV.slice(1).map((n) => (
             <Link
               key={n.to}
@@ -132,7 +132,7 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background xl:hidden">
+        <nav aria-label="Mobile" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background sm:max-h-[calc(100vh-5rem)] xl:hidden">
           <ul className="container-page grid gap-0.5 py-3">
             {NAV.map((n) => (
               <li key={n.to}>
